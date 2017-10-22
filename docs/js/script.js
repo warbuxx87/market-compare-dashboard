@@ -10,7 +10,7 @@ function history(coin1, coin2) {
 
 let checkedMarkets = {
         showAll: false,
-		cryptowatchAPI: false,
+		cryptowatchAPI: true,
         bittrex: true,
         poloniex: true,
 		kraken: true,
@@ -211,7 +211,7 @@ $(window).load(function () {
     useData = function () {
         console.log(data);
         let topN = $('.loadNumberInput').val();
-        if (!topN) topN = 5;
+        if (!topN) topN = 10;
         let highestN = 1;
         let initN = 1;
         let dataLen = data.length;
