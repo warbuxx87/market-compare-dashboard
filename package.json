@@ -2,7 +2,7 @@
   "name": "cryptocurrency-arbitrage",
   "version": "1.4.0",
   "description": "An arbitrage bot",
-  "main": "main.js",
+  "main": "compare.js",
   "engines": {
     "node": "8.0.0"
   },
