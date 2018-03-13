@@ -72,70 +72,70 @@ let markets = [
 			})
 		},
 	},
-	{
-		marketName: 'bitfinex',
-		URL: 'https://api.bitfinex.com/v1/symbols', //URL To Fetch API From.
-		toBTCURL: false, //URL, if needed for an external bitcoin price api.
-		pairURL: 'https://api.bitfinex.com/v1/pubticker/',
-		last: function(data, coin_prices) { //Get the last price of coins in JSON data
-			return new Promise(function(res, rej) {
-				try {
-					for (let obj of data) {
-						if (obj.includes('btc')) {
-							let coinName = obj.replace("btc", '');
-							if (!coin_prices[coinName]) coin_prices[coinName] = {};
-							coin_prices[coinName].bitfinex = obj["last_price"];
-						}
-					}
-					res(coin_prices);
-				} catch (err) {
-					console.log(err);
-					rej(err);
-				}
-
-			})
-		},
-	},
-
 	// {
-	// 	marketName: 'cryptowatchAPI',
-	// 	URL: 'https://api.cryptowat.ch/markets/summaries', //URL To Fetch API From.
+	// 	marketName: 'bitfinex',
+	// 	URL: 'https://api.bitfinex.com/v1/symbols', //URL To Fetch API From.
 	// 	toBTCURL: false, //URL, if needed for an external bitcoin price api.
-	// 	last: function(data, coin_prices, toBTCURL) { //Where to find the last price of coin in JSON data
+	// 	pairURL: 'https://api.bitfinex.com/v1/pubticker/',
+	// 	last: function(data, coin_prices) { //Get the last price of coins in JSON data
 	// 		return new Promise(function(res, rej) {
 	// 			try {
-	// 				data = data.result;
-	// 				for (let key in data) {
-	// 					let marketPair = key.split(':');
-	// 					let market = marketPair[0],
-	// 						pair = marketPair[1];
-	// 					let indexOfBTC = pair.indexOf('btc');
-	// 					if (indexOfBTC > 0 && !pair.includes('future') && !market.includes('qryptos') && !market.includes('quoine') && !market.includes('poloniex')) {
-	// 						if (marketNames.indexOf(market) === -1) {
-	// 							marketNames.push([
-	// 								[market],
-	// 								['']
-	// 							]);
-	// 							console.log(marketNames);
-	// 						}
-	// 						let coin = pair.replace(/btc/i, '').toUpperCase();
-	// 						let price = data[key].price.last;
-	// 						if (price > 0) {
-	// 							if (!coin_prices[coin]) coin_prices[coin] = {};
-	// 							coin_prices[coin][market] = price;
-	//
-	// 						}
+	// 				for (let obj of data) {
+	// 					if (obj.includes('btc')) {
+	// 						let coinName = obj.replace("btc", '');
+	// 						if (!coin_prices[coinName]) coin_prices[coinName] = {};
+	// 						coin_prices[coinName].bitfinex = obj["last_price"];
 	// 					}
 	// 				}
 	// 				res(coin_prices);
 	// 			} catch (err) {
 	// 				console.log(err);
-	// 				rej(err)
+	// 				rej(err);
 	// 			}
-	// 		})
-	// 	}
 	//
+	// 		})
+	// 	},
 	// },
+
+	{
+		marketName: 'cryptowatchAPI',
+		URL: 'https://api.cryptowat.ch/markets/summaries', //URL To Fetch API From.
+		toBTCURL: false, //URL, if needed for an external bitcoin price api.
+		last: function(data, coin_prices, toBTCURL) { //Where to find the last price of coin in JSON data
+			return new Promise(function(res, rej) {
+				try {
+					data = data.result;
+					for (let key in data) {
+						let marketPair = key.split(':');
+						let market = marketPair[0],
+							pair = marketPair[1];
+						let indexOfBTC = pair.indexOf('btc');
+						if (indexOfBTC > 0 && !pair.includes('future') && !market.includes('qryptos') && !market.includes('quoine') && !market.includes('poloniex')) {
+							if (marketNames.indexOf(market) === -1) {
+								marketNames.push([
+									[market],
+									['']
+								]);
+								console.log(marketNames);
+							}
+							let coin = pair.replace(/btc/i, '').toUpperCase();
+							let price = data[key].price.last;
+							if (price > 0) {
+								if (!coin_prices[coin]) coin_prices[coin] = {};
+								coin_prices[coin][market] = price;
+
+							}
+						}
+					}
+					res(coin_prices);
+				} catch (err) {
+					console.log(err);
+					rej(err)
+				}
+			})
+		}
+
+	},
 
 	{
 		marketName: 'bittrex',
