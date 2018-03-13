@@ -14,7 +14,8 @@ let checkedMarkets = {
 		bitfinex: true,
 		bitstamp: true,
 		bitsquare: true,
-		gdax: true
+		gdax: true,
+		shapeshift: true
 	},
 	checkedCoins = {
 		showAll: false,
