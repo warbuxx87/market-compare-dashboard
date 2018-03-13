@@ -2,13 +2,13 @@
 HH				Imports
 HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH*/
 
-@import url(https://fonts.googleapis.com/css?family=Raleway:400,100,300,500,700);
+@import url(https://fonts.googleapis.com/css?family=Open Sans:400,100,300,500,700);
 /*HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH
 HH				Global
 HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH*/
 
 body {
-  font-family: Raleway;
+  font-family: Open Sans;
   position: relative;
 }
 
