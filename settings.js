@@ -74,9 +74,9 @@ let markets = [
 	},
 	{
 		marketName: 'bitfinex',
-		URL: 'https://api.bitfinex.com/v1/pubticker/', //URL To Fetch API From.
+		URL: 'https://api.bitfinex.com/v1/symbols', //URL To Fetch API From.
 		toBTCURL: false, //URL, if needed for an external bitcoin price api.
-		pairURL: 'https://api.bitfinex.com/v1/symbols',
+		pairURL: 'https://api.bitfinex.com/v1/pubticker/',
 		last: function(data, coin_prices) { //Get the last price of coins in JSON data
 			return new Promise(function(res, rej) {
 				try {
