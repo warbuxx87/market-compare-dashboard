@@ -27,7 +27,7 @@ let markets = [
 
 
 	{
-		marketName: 'ShapeShift',
+		marketName: 'shapeshift',
 		URL: 'https://shapeshift.io/marketinfo', //URL To Fetch API From.
 		toBTCURL: false, //URL, if needed for an external bitcoin price api.
 		last: function(data, coin_prices) { //Get the last price of coins in JSON data
