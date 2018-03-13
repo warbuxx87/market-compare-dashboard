@@ -21,7 +21,8 @@ let checkedMarkets = {
 	checkedCoins = {
 		showAll: false,
 		BCC: false,
-		XVC: false
+		XVC: false,
+		FUN: false
 		// TIC: false,
 		// PLC: false
 	};
