@@ -25,11 +25,37 @@
 
 let markets = [
 
+
+	{
+		marketName: 'ShapeShift',
+		URL: 'https://shapeshift.io/marketinfo', //URL To Fetch API From.
+		toBTCURL: false, //URL, if needed for an external bitcoin price api.
+		last: function(data, coin_prices) { //Get the last price of coins in JSON data
+			return new Promise(function(res, rej) {
+				try {
+					for (let obj of data.result) {
+						if (obj["pair"].includes('_BTC')) {
+							let coinName = obj["pair"].replace("_BTC", '');
+							if (coinName === "XLM") coinName = "STR";
+							if (!coin_prices[coinName]) coin_prices[coinName] = {};
+							coin_prices[coinName].shapeshift = obj.Last;
+						}
+					}
+					res(coin_prices);
+				} catch (err) {
+					console.log(err);
+					rej(err);
+				}
+
+			})
+		},
+	}
+
+
 	{
 		marketName: 'cryptowatchAPI',
 		URL: 'https://api.cryptowat.ch/markets/summaries', //URL To Fetch API From.
 		toBTCURL: false, //URL, if needed for an external bitcoin price api.
-
 		last: function(data, coin_prices, toBTCURL) { //Where to find the last price of coin in JSON data
 			return new Promise(function(res, rej) {
 				try {
