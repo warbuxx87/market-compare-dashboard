@@ -38,7 +38,7 @@ let markets = [
 							let coinName = obj["pair"].replace("_BTC", '');
 							if (coinName === "XLM") coinName = "STR";
 							if (!coin_prices[coinName]) coin_prices[coinName] = {};
-							coin_prices[coinName].shapeshift = obj.Last;
+							coin_prices[coinName].shapeshift = obj.rate;
 						}
 					}
 					res(coin_prices);
