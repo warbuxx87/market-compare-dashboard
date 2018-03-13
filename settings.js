@@ -81,8 +81,8 @@ let markets = [
 			return new Promise(function(res, rej) {
 				try {
 					for (let obj of data) {
-						if (obj[i].includes('btc')) {
-							let coinName = obj[i].replace("btc", '');
+						if (obj.includes('btc')) {
+							let coinName = obj.replace("btc", '');
 							if (!coin_prices[coinName]) coin_prices[coinName] = {};
 							coin_prices[coinName].bitfinex = obj["last_price"];
 						}
