@@ -49,47 +49,70 @@ let markets = [
 			})
 		},
 	},
-
-
 	{
-		marketName: 'cryptowatchAPI',
-		URL: 'https://api.cryptowat.ch/markets/summaries', //URL To Fetch API From.
+		marketName: 'binance',
+		URL: 'https://www.binance.com/api/v3/ticker/price', //URL To Fetch API From.
 		toBTCURL: false, //URL, if needed for an external bitcoin price api.
-		last: function(data, coin_prices, toBTCURL) { //Where to find the last price of coin in JSON data
+		last: function(data, coin_prices) { //Get the last price of coins in JSON data
 			return new Promise(function(res, rej) {
 				try {
-					data = data.result;
-					for (let key in data) {
-						let marketPair = key.split(':');
-						let market = marketPair[0],
-							pair = marketPair[1];
-						let indexOfBTC = pair.indexOf('btc');
-						if (indexOfBTC > 0 && !pair.includes('future') && !market.includes('qryptos') && !market.includes('quoine') && !market.includes('poloniex')) {
-							if (marketNames.indexOf(market) === -1) {
-								marketNames.push([
-									[market],
-									['']
-								]);
-								console.log(marketNames);
-							}
-							let coin = pair.replace(/btc/i, '').toUpperCase();
-							let price = data[key].price.last;
-							if (price > 0) {
-								if (!coin_prices[coin]) coin_prices[coin] = {};
-								coin_prices[coin][market] = price;
-
-							}
+					for (let obj of data) {
+						if (obj["symbol"].includes('BTC')) {
+							let coinName = obj["symbol"].replace("BTC", '');
+							if (!coin_prices[coinName]) coin_prices[coinName] = {};
+							coin_prices[coinName].binance = obj["price"];
 						}
 					}
 					res(coin_prices);
 				} catch (err) {
 					console.log(err);
-					rej(err)
+					rej(err);
 				}
-			})
-		}
 
+			})
+		},
 	},
+
+	// {
+	// 	marketName: 'cryptowatchAPI',
+	// 	URL: 'https://api.cryptowat.ch/markets/summaries', //URL To Fetch API From.
+	// 	toBTCURL: false, //URL, if needed for an external bitcoin price api.
+	// 	last: function(data, coin_prices, toBTCURL) { //Where to find the last price of coin in JSON data
+	// 		return new Promise(function(res, rej) {
+	// 			try {
+	// 				data = data.result;
+	// 				for (let key in data) {
+	// 					let marketPair = key.split(':');
+	// 					let market = marketPair[0],
+	// 						pair = marketPair[1];
+	// 					let indexOfBTC = pair.indexOf('btc');
+	// 					if (indexOfBTC > 0 && !pair.includes('future') && !market.includes('qryptos') && !market.includes('quoine') && !market.includes('poloniex')) {
+	// 						if (marketNames.indexOf(market) === -1) {
+	// 							marketNames.push([
+	// 								[market],
+	// 								['']
+	// 							]);
+	// 							console.log(marketNames);
+	// 						}
+	// 						let coin = pair.replace(/btc/i, '').toUpperCase();
+	// 						let price = data[key].price.last;
+	// 						if (price > 0) {
+	// 							if (!coin_prices[coin]) coin_prices[coin] = {};
+	// 							coin_prices[coin][market] = price;
+	//
+	// 						}
+	// 					}
+	// 				}
+	// 				res(coin_prices);
+	// 			} catch (err) {
+	// 				console.log(err);
+	// 				rej(err)
+	// 			}
+	// 		})
+	// 	}
+	//
+	// },
+
 	{
 		marketName: 'bittrex',
 		URL: 'https://bittrex.com/api/v1.1/public/getmarketsummaries',
@@ -144,58 +167,58 @@ let markets = [
 
 	},
 
-	{
-		marketName: 'cryptopia',
-		URL: 'https://www.cryptopia.co.nz/api/GetMarkets/BTC', //URL To Fetch API From.
-		toBTCURL: false, //URL, if needed for an external bitcoin price api.
-		pairURL: '',
-		last: function(data, coin_prices) { //Get the last price of coins in JSON data
-			return new Promise(function(res, rej) {
-				try {
-					for (let obj of data.Data) {
-						if (obj["Label"].includes('/BTC')) {
-							let coinName = obj["Label"].replace("/BTC", '');
-							if (!coin_prices[coinName]) coin_prices[coinName] = {};
-							coin_prices[coinName].cryptopia = obj.LastPrice;
-						}
-					}
-					res(coin_prices);
+	// {
+	// 	marketName: 'cryptopia',
+	// 	URL: 'https://www.cryptopia.co.nz/api/GetMarkets/BTC', //URL To Fetch API From.
+	// 	toBTCURL: false, //URL, if needed for an external bitcoin price api.
+	// 	pairURL: '',
+	// 	last: function(data, coin_prices) { //Get the last price of coins in JSON data
+	// 		return new Promise(function(res, rej) {
+	// 			try {
+	// 				for (let obj of data.Data) {
+	// 					if (obj["Label"].includes('/BTC')) {
+	// 						let coinName = obj["Label"].replace("/BTC", '');
+	// 						if (!coin_prices[coinName]) coin_prices[coinName] = {};
+	// 						coin_prices[coinName].cryptopia = obj.LastPrice;
+	// 					}
+	// 				}
+	// 				res(coin_prices);
+	//
+	// 			} catch (err) {
+	// 				console.log(err);
+	// 				rej(err);
+	// 			}
+	//
+	// 		})
+	// 	},
+	// },
 
-				} catch (err) {
-					console.log(err);
-					rej(err);
-				}
 
-			})
-		},
-	},
-
-
-	{
-		marketName: 'bleutrade',
-		URL: 'https://bleutrade.com/api/v2/public/getmarketsummaries', //URL To Fetch API From.
-		toBTCURL: false, //URL, if needed for an external bitcoin price api.
-		pairURL: '',
-		last: function(data, coin_prices) { //Get the last price of coins in JSON data
-			return new Promise(function(res, rej) {
-				try {
-					for (let obj of data.result) {
-						if (obj["MarketName"].includes('_BTC')) {
-							let coinName = obj["MarketName"].replace("_BTC", '');
-							if (!coin_prices[coinName]) coin_prices[coinName] = {};
-							coin_prices[coinName].bleutrade = obj.Last;
-						}
-					}
-					res(coin_prices);
-
-				} catch (err) {
-					console.log(err);
-					rej(err);
-				}
-
-			})
-		},
-	},
+	// {
+	// 	marketName: 'bleutrade',
+	// 	URL: 'https://bleutrade.com/api/v2/public/getmarketsummaries', //URL To Fetch API From.
+	// 	toBTCURL: false, //URL, if needed for an external bitcoin price api.
+	// 	pairURL: '',
+	// 	last: function(data, coin_prices) { //Get the last price of coins in JSON data
+	// 		return new Promise(function(res, rej) {
+	// 			try {
+	// 				for (let obj of data.result) {
+	// 					if (obj["MarketName"].includes('_BTC')) {
+	// 						let coinName = obj["MarketName"].replace("_BTC", '');
+	// 						if (!coin_prices[coinName]) coin_prices[coinName] = {};
+	// 						coin_prices[coinName].bleutrade = obj.Last;
+	// 					}
+	// 				}
+	// 				res(coin_prices);
+	//
+	// 			} catch (err) {
+	// 				console.log(err);
+	// 				rej(err);
+	// 			}
+	//
+	// 		})
+	// 	},
+	// },
 
 	{
 
