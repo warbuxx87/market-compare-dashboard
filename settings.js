@@ -33,7 +33,7 @@ let markets = [
 		last: function(data, coin_prices) { //Get the last price of coins in JSON data
 			return new Promise(function(res, rej) {
 				try {
-					for (let obj of data.result) {
+					for (let obj of data) {
 						if (obj["pair"].includes('_BTC')) {
 							let coinName = obj["pair"].replace("_BTC", '');
 							if (coinName === "XLM") coinName = "STR";
