@@ -13,6 +13,7 @@ let checkedMarkets = {
 		binance: true,
 		bitfinex: true,
 		bitstamp: true,
+		bitsquare: true,
 		gdax: true
 	},
 	checkedCoins = {
