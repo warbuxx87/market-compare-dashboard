@@ -1,11 +1,11 @@
 [![License: GPL v3](https://img.shields.io/badge/License-GPL%20v3-blue.svg)](https://www.gnu.org/licenses/gpl-3.0)
 
-# Crypto Arbitrage - a node.js script to help find and act on arbitrage opportunities. 
+# Crypto Arbitrage - a node.js script to help find and act on arbitrage opportunities.
 A cryptocurrency arbitrage opportunity calculator and trading bot. Over 800 currencies and 50 markets.
 
 To use, go to https://manu354.github.io/cryptocurrency-arbitrage/ , for development install nodejs ^V8.00 and run `npm install` in the folder where the script `main.js` is. To run the program write `node main` or `npm start`. To change market settings, and to add your own markets edit the `settings.js` file.
 
-## Short term **roadmap** 
+## Short term **roadmap**
 
 **Hopefully all done within a month, faster with some help :)**
 
@@ -17,18 +17,18 @@ To use, go to https://manu354.github.io/cryptocurrency-arbitrage/ , for developm
 * Current: **v1.5.0** - ~~let users disable specific markets and coins.~~ ~~TODO: addRemoveAll() and search through list~~
 * **V1.5.1** - peg BTC to USD for each exchange
 * **V1.5.2** - more info tab: show maximum volume (maybe?) and highest bid / lowest ask for each opportunity
-* **V1.5.3** - design a movile view for the frontend
+* **V1.5.3** - design a mobile view for the frontend
 * **V1.5.4** - don't show / warn about disabled coins on exchanges
 * **v1.5.5** - implement fees into the final profit
-* **v1.6.0** - add graphs with history of arbitrage opportunities for every coin. 
-* **v1.7.0** - account login/signup functionialty with passport to allow users to add their own markets.
-* **v2.0.0** - Implement a trading bot for atleast 2 markets.
+* **v1.6.0** - add graphs with history of arbitrage opportunities for every coin.
+* **v1.7.0** - account login/signup functionality with passport to allow users to add their own markets.
+* **v2.0.0** - Implement a trading bot for at least 2 markets.
 
-**...** 
+**...**
 
 ## How it works
 
-In short it collects JSON from multipile different cryptocurrency markets, and goes through the results and finds the highest and lowest price for each coin. For example if the results look like this for LTC:
+In short it collects JSON from multiple different cryptocurrency markets, and goes through the results and finds the highest and lowest price for each coin. For example if the results look like this for LTC:
 ```javascript
 ltc : {
   'bittrex' : 38.23,
@@ -95,7 +95,7 @@ Feel free to suggest edits / pull requests or email me at manummasson8@gmail.com
 
 ## Authors
 
-* **Manu Masson** - *Initial work* 
+* **Manu Masson** - *Initial work*
 
 ## License
 
