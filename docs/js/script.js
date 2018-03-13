@@ -4,16 +4,13 @@ function history(coin1, coin2) {
 	alert('graphs coming soon', coin1, coin2);
 }
 
-
-
-
-
 let checkedMarkets = {
 		showAll: false,
 		cryptowatchAPI: true,
 		bittrex: true,
 		poloniex: true,
 		kraken: true,
+		binance: true,
 		bitfinex: true,
 		bitstamp: true,
 		gdax: true
