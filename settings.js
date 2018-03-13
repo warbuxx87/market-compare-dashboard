@@ -72,6 +72,30 @@ let markets = [
 			})
 		},
 	},
+	{
+		marketName: 'bitfinex',
+		URL: 'https://api.bitfinex.com/v1/pubticker/', //URL To Fetch API From.
+		toBTCURL: false, //URL, if needed for an external bitcoin price api.
+		pairURL: 'https://api.bitfinex.com/v1/symbols',
+		last: function(data, coin_prices) { //Get the last price of coins in JSON data
+			return new Promise(function(res, rej) {
+				try {
+					for (let obj of data) {
+						if (obj[i].includes('btc')) {
+							let coinName = obj[i].replace("btc", '');
+							if (!coin_prices[coinName]) coin_prices[coinName] = {};
+							coin_prices[coinName].bitfinex = obj["last_price"];
+						}
+					}
+					res(coin_prices);
+				} catch (err) {
+					console.log(err);
+					rej(err);
+				}
+
+			})
+		},
+	},
 
 	// {
 	// 	marketName: 'cryptowatchAPI',
@@ -255,41 +279,7 @@ let markets = [
 			})
 		},
 	},
-	// {
 
-	// marketName: 'bitfinex', // kraken has no one size fits all market summery so each pair has to be entered as param in GET - will need to add new coins as they are added to exchange
-	// URL: 'https://api.bitfinex.com/v2/tickers?symbols=tETHBTC,tLTCBTC,tXMRBTC,tXRPBTC,tOMGBTC,tNEOBTC,tEOSBTC,tZECBTC,tDASHBTC,tETCBTC', //URL To Fetch API From.
-	// toBTCURL: false, //URL, if needed for an external bitcoin price api.
-	// pairURL : '',
-	// last: function (data, coin_prices) { //Get the last price of coins in JSON data
-	// return new Promise(function (res, rej) {
-	// var x = 0;
-	// try {
-	// for (let key in data[x]) {
-	// let arr = key.match(/ETH|LTC|XMR|XRP|OMG|NEO|EOS|ZEC|DASH|ETC/); // matching real names to weird bitfinex api coin pairs like "XETCXXBT" etc
-	// let name = 't'+ key;
-	// let matchedName = arr[0];
-	// var coinName = matchedName;
-
-	// if (!coin_prices[coinName]) coin_prices[coinName] = {};
-
-	// coin_prices[coinName].bitfinex = data.[name].[];
-	// x++;
-
-	// }
-	// console.log(res);
-	// res(coin_prices);
-
-	// }
-	// catch (err) {
-	// console.log(err);
-	// rej(err);
-	// }
-
-	// })
-	// },
-
-	// }
 
 ];
 
