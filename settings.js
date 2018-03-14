@@ -25,7 +25,29 @@
 
 let markets = [
 
+	{
+		marketName: 'cryptobridge',
+		URL: 'https://api.crypto-bridge.org/api/v1/ticker', //URL To Fetch API From.
+		toBTCURL: false, //URL, if needed for an external bitcoin price api.
+		last: function(data, coin_prices) { //Get the last price of coins in JSON data
+			return new Promise(function(res, rej) {
+				try {
+					for (let obj of data) {
+						if (obj["id"].includes('_BTC')) {
+							let coinName = obj["id"].replace("_BTC", '');
+							if (!coin_prices[coinName]) coin_prices[coinName] = {};
+							coin_prices[coinName].cryptobridge = obj["last"];
+						}
+					}
+					res(coin_prices);
+				} catch (err) {
+					console.log(err);
+					rej(err);
+				}
 
+			})
+		},
+	},
 	{
 		marketName: 'shapeshift',
 		URL: 'https://shapeshift.io/marketinfo', //URL To Fetch API From.
