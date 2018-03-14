@@ -5,7 +5,7 @@ function history(coin1, coin2) {
 }
 
 let checkedMarkets = {
-		showAll: false,
+		showAll: true,
 		cryptowatchAPI: true,
 		bittrex: true,
 		poloniex: true,
