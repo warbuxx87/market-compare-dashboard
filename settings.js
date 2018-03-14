@@ -35,8 +35,10 @@ let markets = [
 					for (let obj of data) {
 						if (obj["id"].includes('_BTC')) {
 							let coinName = obj["id"].replace("_BTC", '');
-							if (!coin_prices[coinName]) coin_prices[coinName] = {};
-							coin_prices[coinName].cryptobridge = obj["last"];
+							if (obj["last"] > 0) {
+								if (!coin_prices[coinName]) coin_prices[coinName] = {};
+								coin_prices[coinName].cryptobridge = obj["last"];
+							}
 						}
 					}
 					res(coin_prices);
