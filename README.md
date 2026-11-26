@@ -1,3 +1,21 @@
+# Market Compare Dashboard
+
+> Cross-exchange arbitrage calculator covering 800+ coins on 50 markets, adapted from manu354/cryptocurrency-arbitrage. Node.js · Socket.IO.
+
+<p>
+<img src="https://img.shields.io/badge/Node.js-5FA04E?style=flat-square&logo=nodedotjs&logoColor=white" alt="Node.js" />
+<img src="https://img.shields.io/badge/Express-000000?style=flat-square&logo=express&logoColor=white" alt="Express" />
+<img src="https://img.shields.io/badge/Socket.IO-010101?style=flat-square&logo=socketdotio&logoColor=white" alt="Socket.IO" />
+<img src="https://img.shields.io/badge/MongoDB-47A248?style=flat-square&logo=mongodb&logoColor=white" alt="MongoDB" />
+</p>
+
+**About this repo:** Fork of [manu354/cryptocurrency-arbitrage](https://github.com/manu354/cryptocurrency-arbitrage) (GPL-3.0), adapted by me in 2017–2018 for Alkemi's market research. My changes add exchanges (including a manual Bitfinex integration), mBTC pricing, duplicate-exchange filtering, a mobile layout and analytics. The original README follows.
+
+---
+
+<details open>
+<summary><b>Original README</b></summary>
+
 [![License: GPL v3](https://img.shields.io/badge/License-GPL%20v3-blue.svg)](https://www.gnu.org/licenses/gpl-3.0)
 
 # Crypto Arbitrage - a node.js script to help find and act on arbitrage opportunities.
@@ -105,3 +123,6 @@ See the [LICENSE.md](LICENSE.md) file for details
 
 BTC: 1DpMyyPoBSVNZqhM6d4k1TdYun1XpXaeMo
 LTC: LVXCvcV52unCdcqvyvKp6mC6AAVur1EZ57
+
+
+</details>
